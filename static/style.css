@@ -410,3 +410,6 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 .comp .shots { margin-top: auto; padding-top: 14px; }
 .comp .shots figure { width: 150px; }
 @media (max-width: 980px) { .comp { grid-template-columns: 1fr; } .comp .shots figure { width: 170px; } }
+/* Vidéos au format 9:16 (la bande-annonce) : le cadre prend leur format, rien n'est rogné sur les côtés (le bouclier au bord gauche restait caché). */
+.phone.r916 { aspect-ratio: 9 / 16.9; }
+.phone.r916 .screen video, .phone.r916 .screen img { object-fit: contain; object-position: center; }
