@@ -7,16 +7,16 @@
 <title>Transparency — Dante OS</title>
 <meta name="description" content="Your home screen becomes a universe">
 <meta name="theme-color" content="#07080c">
-<link rel="canonical" href="https://picqueanthony-arch.github.io/en/transparence.html">
-<link rel="alternate" hreflang="fr" href="https://picqueanthony-arch.github.io/transparence.html">
-<link rel="alternate" hreflang="en" href="https://picqueanthony-arch.github.io/en/transparence.html">
-<link rel="alternate" hreflang="x-default" href="https://picqueanthony-arch.github.io/transparence.html">
+<link rel="canonical" href="https://danteos.fr/en/transparence.html">
+<link rel="alternate" hreflang="fr" href="https://danteos.fr/transparence.html">
+<link rel="alternate" hreflang="en" href="https://danteos.fr/en/transparence.html">
+<link rel="alternate" hreflang="x-default" href="https://danteos.fr/transparence.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dante OS">
 <meta property="og:title" content="Transparency — Dante OS">
 <meta property="og:description" content="Your home screen becomes a universe">
-<meta property="og:url" content="https://picqueanthony-arch.github.io/en/transparence.html">
-<meta property="og:image" content="https://picqueanthony-arch.github.io/static/img/og-en.jpg">
+<meta property="og:url" content="https://danteos.fr/en/transparence.html">
+<meta property="og:image" content="https://danteos.fr/static/img/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -50,7 +50,7 @@
 <h3>What goes to the Internet</h3>
 <p>Only what you use or set up yourself:</p>
 <ul><li><strong>Your sources</strong>: the feeds, APIs and servers you add receive the requests you send them.</li><li><strong>Dante IA</strong>: the model is downloaded once from Hugging Face, when you ask for it. Then it runs <strong>on the phone</strong>: your conversations never leave it. If you keep its Internet tools on, a search goes to DuckDuckGo, Wikipedia or Open-Meteo, without any identifier.</li><li><strong>DNS filter</strong> (root): public blocklists are downloaded from their sites.</li><li><strong>Theme store</strong> (optional): browsing and installing needs no account. To publish, rate or report, you sign in with Google.</li><li><strong>Dante Pro key</strong>: on activation, the key and a <strong>fingerprint of the phone</strong> (never its Android ID) are sent once to the Dante Pro server (Supabase, in Europe), so a key works on 3 phones at most. After that it is checked <strong>offline</strong>.</li><li><strong>Dante Core</strong> (root): on request, the official Debian image (images.linuxcontainers.org, checksum verified), Kali (kali.download), VS Code (GitHub) and packages from the official repositories. Claude is only used with <strong>your own</strong> Anthropic key, if you choose it.</li></ul>
-<p>Full details are in the <a href="https://picqueanthony-arch.github.io/dante-os-confidentialite/full.html">privacy policy</a>.</p>
+<p>Full details are in the <a href="https://danteos.fr/dante-os-confidentialite/full.html">privacy policy</a>.</p>
 <h3>Check for yourself</h3>
 <ol><li><strong>The file</strong>: its SHA-256 must match the one published with each version (<code>.sha256</code> file in <a href="https://github.com/picqueanthony-arch/Dante-OS-Full/releases">Releases</a>). For 5.1.0: <code>dc1cac96e8e675af97621a1daa9e40d79054043871b018f89b2daa2756b3e195</code><pre><code>sha256sum Dante-OS-5.1.0-Full.apk</code></pre></li><li><strong>The signature</strong>: every version is signed with the same certificate. Android refuses an update signed by someone else. <code>78:FE:D6:BF:09:A3:EF:4D:CD:B7:C2:5F:F8:8E:E5:DA:EF:36:85:71:FA:AE:72:88:BE:C4:4C:4E:6C:1B:82:D7</code><pre><code>apksigner verify --print-certs Dante-OS-5.1.0-Full.apk</code></pre></li><li><strong>Antivirus</strong>: drop the APK on <a href="https://www.virustotal.com">VirusTotal</a>, or search its SHA-256.</li><li><strong>Permissions</strong>: Android Settings ▸ Apps ▸ Dante OS ▸ Permissions. The in-app Guide explains each one.</li><li><strong>Traffic</strong>: a tool like <a href="https://github.com/emanuele-f/PCAPdroid">PCAPdroid</a> (no root) shows every connection of every app.</li><li><strong>Root rules</strong>: with the firewall or DNS filter on, <code>iptables -S | grep DANTE</code> and <code>iptables -t nat -S | grep DANTE</code> show the only chains Dante adds (DANTE_FW, DANTE_DNS…). They are removed when you turn them off.</li><li><strong>The in-app Guide</strong>: its &quot;Total transparency&quot; section lists what Dante reads, changes and sends.</li></ol>
 <h3>A question?</h3>
@@ -61,7 +61,7 @@
 </main>
 <footer class="foot"><div class="wrap">
 <p style="max-width:40em;margin:0">Dante OS is imagined and built by Anthony, in France. No ads, no analytics, no account. Same for this site: no cookies, no trackers.</p>
-<nav><a href="https://discord.gg/XcstyCwGuP">Discord</a><a href="https://www.reddit.com/r/Dantes_OS/">Reddit</a><a href="https://github.com/picqueanthony-arch/Dante-OS-Full">GitHub</a><a href="https://picqueanthony-arch.github.io/dante-os-confidentialite/full.html">Privacy</a><a href="mailto:danteantpi@proton.me">danteantpi@proton.me</a></nav>
+<nav><a href="https://discord.gg/XcstyCwGuP">Discord</a><a href="https://www.reddit.com/r/Dantes_OS/">Reddit</a><a href="https://github.com/picqueanthony-arch/Dante-OS-Full">GitHub</a><a href="https://danteos.fr/dante-os-confidentialite/full.html">Privacy</a><a href="mailto:danteantpi@proton.me">danteantpi@proton.me</a></nav>
 </div></footer>
 <script src="../static/site.js?v=24a1b180" defer></script>
 </body>
