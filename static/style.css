@@ -401,3 +401,12 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 [data-app] { display: none !important; }
 .in-app [data-web] { display: none !important; }
 .in-app [data-app] { display: revert !important; }
+/* Télécharger : les compagnons de l'univers */
+.comp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 34px; }
+.comp .panel { display: flex; flex-direction: column; }
+.comp .panel p { color: var(--ink-2); }
+.comp .btn { align-self: flex-start; margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
+.comp .comp-meta { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+.comp .shots { margin-top: auto; padding-top: 14px; }
+.comp .shots figure { width: 150px; }
+@media (max-width: 980px) { .comp { grid-template-columns: 1fr; } .comp .shots figure { width: 170px; } }
