@@ -1,0 +1,41 @@
+# Dante OS
+
+> Dante OS is a universe for Android, not just a home screen: a living desktop, a dock with effects, the 3D Hive,
+> GPU effects (Dante FX) and 32 modules (files, network, DNS filter, firewall, RSS reader, data Gateway,
+> an on-device AI, a real Linux for rooted phones). 27 of the 32 modules work without root.
+> No ads, no analytics, no account. Free; Dante Pro is a one-time €5.99. Made by Anthony, in France.
+> Android 10+ on 64-bit ARM. Current version: 5.2.0. Languages: French and English.
+
+Dante OS est un univers pour Android, pas seulement un écran d'accueil. Gratuit, sans publicité, sans statistiques,
+sans compte. Dante Pro : 5,99 €, une seule fois.
+
+## Pages (English)
+
+- [Home](https://danteos.fr/en/): what Dante OS is, videos, FAQ
+- [Download](https://danteos.fr/en/telecharger.html): the APK, its SHA-256 fingerprint and signature
+- [Encyclopedia](https://danteos.fr/en/encyclopedie/): every module and setting, explained
+- [What's new](https://danteos.fr/en/nouveautes.html): release notes
+- [Dante Pro](https://danteos.fr/en/pro.html): what the €5.99 one-time key unlocks
+- [Transparency](https://danteos.fr/en/transparence.html): how to check the app yourself (VirusTotal, PCAPdroid)
+- [The universe](https://danteos.fr/en/univers.html): Dante's own music (« Saturne »), ringtones and notification sounds
+- [Gallery](https://danteos.fr/en/galerie.html): videos and screenshots filmed on a real phone
+
+## Pages (français)
+
+- [Accueil](https://danteos.fr/)
+- [Télécharger](https://danteos.fr/telecharger.html)
+- [Encyclopédie](https://danteos.fr/encyclopedie/)
+- [Nouveautés](https://danteos.fr/nouveautes.html)
+- [Dante Pro](https://danteos.fr/pro.html)
+- [Transparence](https://danteos.fr/transparence.html)
+- [L'univers](https://danteos.fr/univers.html)
+- [Galerie](https://danteos.fr/galerie.html)
+
+## Contact and profiles
+
+- Email: dante@danteos.fr
+- Reddit: https://www.reddit.com/r/Dantes_OS/
+- GitHub (releases): https://github.com/picqueanthony-arch/Dante-OS-Full
+- APKPure: https://apkpure.com/p/com.dante
+- Discord: https://discord.gg/XcstyCwGuP
+- Privacy policy: https://danteos.fr/dante-os-confidentialite/full.html
