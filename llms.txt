@@ -4,7 +4,7 @@
 > GPU effects (Dante FX) and 33 modules (files, network, DNS filter, firewall, RSS reader, data Gateway,
 > an on-device AI, a real Linux for rooted phones). 27 of the 33 modules work without root.
 > No ads, no analytics, no account. Free; Dante Pro is a one-time €5.99. Made by Anthony, in France.
-> Android 10+ on ARM, 32 or 64-bit (Dante IA and Dante Core's Linux need 64-bit). Current version: 5.3.1. Languages: French and English; Spanish in progress (desktop, dock and first launch already translated).
+> Android 10+ on ARM, 32 or 64-bit (Dante IA and Dante Core's Linux need 64-bit). Current version: 5.3.2. Languages: French and English; Spanish in progress (desktop, dock and first launch already translated).
 
 Dante OS est un univers pour Android, pas seulement un écran d'accueil. Gratuit, sans publicité, sans statistiques,
 sans compte. Dante Pro : 5,99 €, une seule fois.
