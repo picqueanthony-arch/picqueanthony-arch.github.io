@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<script src="../static/app.js?v=fcdc7f6b"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Dante OS</title>
+<meta name="description" content="Write to Anthony, the creator of Dante OS: question, bug, idea, Dante Pro key.">
+<meta name="theme-color" content="#07080c">
+<link rel="canonical" href="https://danteos.fr/en/contact.html">
+<link rel="alternate" hreflang="fr" href="https://danteos.fr/contact.html">
+<link rel="alternate" hreflang="en" href="https://danteos.fr/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://danteos.fr/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dante OS">
+<meta property="og:title" content="Contact — Dante OS">
+<meta property="og:description" content="Write to Anthony, the creator of Dante OS: question, bug, idea, Dante Pro key.">
+<meta property="og:url" content="https://danteos.fr/en/contact.html">
+<meta property="og:image" content="https://danteos.fr/static/img/og-en.jpg?v=53">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../static/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png">
+<link rel="manifest" href="../static/manifest.webmanifest">
+<link rel="stylesheet" href="../static/style.css?v=fcdc7f6b">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="../static/img/logo-64.webp" alt="" width="30" height="30">Dante OS</a>
+<button class="menu-btn" aria-expanded="false">Menu</button>
+<nav class="nav"><a href="encyclopedie/">Encyclopedia</a><a href="telecharger.html" data-web>Download</a><a href="pro.html">Dante Pro</a><a href="transparence.html">Transparency</a><a href="galerie.html">Gallery</a><a href="univers.html">Universe</a><a href="nouveautes.html">What&#x27;s new</a><a href="contact.html" class=on>Contact</a><a class="lang" href="../contact.html">FR</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page"><div class="narrow">
+<span class="tag"><b>Dante</b> / Contact</span>
+<h1 style="margin-top:14px">Write to Anthony</h1>
+<p>A question, a bug, an idea for the universe, a problem with your Dante Pro key: Anthony, the creator of Dante OS, reads every message.</p>
+<form class="contact panel" id="contact" data-fn="https://obqdyrflyerfklxanprj.supabase.co/functions/v1/dante-contact" novalidate>
+ <label>What it is about<select name="kind"><option value="question">A question</option><option value="bug">A bug</option><option value="idee">An idea for Dante</option><option value="cle">My Dante Pro key / a purchase</option><option value="autre">Something else</option></select></label>
+ <label>Your name or nickname <span class="opt">(optional)</span><input name="name" maxlength="80" autocomplete="nickname"></label>
+ <label>Your email, so I can reply <span class="opt">(optional)</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+ <label>Your message<textarea name="message" rows="7" maxlength="4000" required></textarea></label>
+ <label class="trap" aria-hidden="true">Site web<input name="site" tabindex="-1" autocomplete="off"></label>
+ <button class="btn main" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18 3 21V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z"/></svg>Send</button>
+ <p class="contact-state" role="status" data-ok="Thanks, your message arrived! Anthony will reply as soon as he can." data-err="The message did not go through. Try again in a moment, or write to dante@danteos.fr" data-rate="Too many messages at once: try again in an hour." data-short="Write a slightly longer message." data-mail="This email does not look valid." data-wait="Sending…"></p>
+</form>
+<p style="color:var(--ink-3);font-size:14px">Your message is stored on a server in Europe (Supabase, Frankfurt), read only by Anthony, never sold or shared. No account, no cookie. You can ask for it to be deleted at any time.</p>
+<p style="color:var(--ink-3);font-size:14px">Prefer email? <a href="mailto:dante@danteos.fr">dante@danteos.fr</a> · Or the <a href="https://discord.gg/XcstyCwGuP">Discord</a></p>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<p style="max-width:40em;margin:0">Dante OS is imagined and built by Anthony, in France. No ads, no analytics, no account. Same for this site: no cookies, no trackers.</p>
+<p class="foot-contact" style="margin:8px 0 0">Contact: <a href="contact.html">the form</a> · <a href="mailto:dante@danteos.fr">dante@danteos.fr</a></p>
+<nav><a href="https://discord.gg/XcstyCwGuP">Discord</a><a href="https://www.reddit.com/r/Dantes_OS/">Reddit</a><a href="https://github.com/picqueanthony-arch/Dante-OS-Full">GitHub</a><a href="https://apkpure.com/p/com.dante">APKPure</a><a href="https://danteos.fr/dante-os-confidentialite/full.html">Privacy</a></nav>
+</div></footer>
+<script src="../static/site.js?v=fcdc7f6b" defer></script>
+</body>
+</html>

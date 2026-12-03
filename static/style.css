@@ -413,3 +413,16 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 /* Vidéos au format 9:16 (la bande-annonce) : le cadre prend leur format, rien n'est rogné sur les côtés (le bouclier au bord gauche restait caché). */
 .phone.r916 { aspect-ratio: 9 / 16.9; }
 .phone.r916 .screen video, .phone.r916 .screen img { object-fit: contain; object-position: center; }
+
+/* Formulaire de contact (03/12/2026) */
+.contact { display: grid; gap: 14px; margin: 22px 0; }
+.contact label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.contact .opt { font-weight: 400; color: var(--ink-3); }
+.contact input, .contact textarea, .contact select { width: 100%; background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 11px; color: var(--ink); font: inherit; font-size: 15px; font-weight: 400; padding: 11px 13px; box-sizing: border-box; }
+.contact textarea { resize: vertical; min-height: 140px; }
+.contact input:focus, .contact textarea:focus, .contact select:focus { outline: none; border-color: var(--accent); }
+.contact .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact button { justify-self: start; }
+.contact button[disabled] { opacity: .6; cursor: wait; }
+.contact-state { margin: 0; min-height: 1.4em; font-size: 14px; }
+.contact-state.ok { color: #6fd39a; } .contact-state.err { color: #ff9b8a; }

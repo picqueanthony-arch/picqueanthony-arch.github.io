@@ -147,3 +147,28 @@
   });
   if (window.location.hash === "#chercher") input.focus();
 })();
+
+/* Formulaire de contact : envoi en JSON vers la fonction Supabase « dante-contact » (pas de cookie, pas de compte). */
+(function () {
+  var f = document.getElementById("contact");
+  if (!f) return;
+  var opened = Date.now(), st = f.querySelector(".contact-state"), btn = f.querySelector("button");
+  function say(k, cls) { st.textContent = st.dataset[k] + (k === "err" ? "." : ""); st.className = "contact-state " + (cls || ""); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = f.elements;
+    var d = { kind: el.kind.value, name: el.namedItem("name").value, email: el.email.value.trim(), message: el.message.value.trim(),
+              site: el.site.value, t: Date.now() - opened, lang: document.documentElement.lang, page: location.pathname };
+    if (d.message.length < 5) return say("short", "err");
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return say("mail", "err");
+    btn.disabled = true; say("wait");
+    fetch(f.dataset.fn, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
+      .then(function (x) {
+        if (x[1] && x[1].ok) { say("ok", "ok"); f.reset(); opened = Date.now(); }
+        else say(x[0] === 429 ? "rate" : x[1] && x[1].error === "email" ? "mail" : "err", "err");
+      })
+      .catch(function () { say("err", "err"); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
