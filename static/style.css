@@ -306,6 +306,7 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
   background: linear-gradient(180deg, #fff8ec 0%, #ffd9a6 55%, #f2a24b 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 10px 40px rgba(242, 162, 75, 0.25)); }
 .mega span:not(.sr) { -webkit-text-stroke: 1.5px rgba(255, 217, 166, 0.85); color: transparent; background: none; }
+.hero-dedicace { font-size: 13px; color: #fff; opacity: 0.85; letter-spacing: 0.04em; margin: -4px 0 18px; font-style: italic; }
 .hero-line { font-family: var(--display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; margin: 0 0 14px; color: var(--ink); letter-spacing: -0.01em; }
 .hero2 .lead { font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-2); max-width: 32em; }
 .hero2 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 16px; }
