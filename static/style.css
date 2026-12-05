@@ -367,6 +367,8 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 .more span { transition: transform 0.2s; }
 .more:hover span { transform: translateX(4px); }
 .chap-device { display: flex; justify-content: center; }
+.soon-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.soon { margin: 16px 0 0; padding: 5px 14px; border: 1px solid rgba(255, 196, 107, 0.45); border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; opacity: 0.85; }
 .chapter .shots.rail { margin-top: 48px; }
 .chapter .wide-img { margin-top: 48px; }
 .credit { color: var(--ink-3); font-size: 12px; margin-top: 8px; }
