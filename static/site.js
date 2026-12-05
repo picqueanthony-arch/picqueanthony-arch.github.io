@@ -172,3 +172,12 @@
       .then(function () { btn.disabled = false; });
   });
 })();
+
+// Nouveautés : un spoiler se dévoile au toucher (ou avec Entrée au clavier)
+(function () {
+  document.querySelectorAll('.spoil').forEach(function (el) {
+    var open = function () { el.classList.add('open'); };
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+})();
