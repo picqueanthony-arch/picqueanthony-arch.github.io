@@ -434,3 +434,18 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 .panel.next { border-color: rgba(255, 196, 107, 0.45); box-shadow: 0 0 40px rgba(255, 150, 60, 0.08); }
 .spoil { filter: blur(6px); cursor: pointer; transition: filter 0.35s; user-select: none; border-radius: 4px; }
 .spoil.open, .spoil:focus-visible { filter: none; user-select: auto; }
+
+/* Notes ⭐ */
+.note-site { text-align: center; margin: 34px auto 0; max-width: 620px; }
+.note-site h2 { margin: 0 0 6px; }
+.note-site .stars { display: inline-flex; gap: 6px; margin: 14px 0 6px; }
+.note-site .stars button { background: none; border: 0; padding: 2px 4px; font-size: 44px; line-height: 1; color: var(--line-2); cursor: pointer; transition: color .15s, transform .15s; }
+.note-site .stars button.on { color: var(--accent); text-shadow: 0 0 18px rgba(242, 162, 75, .45); }
+.note-site .stars button:hover { transform: scale(1.15); }
+.note-site .stars button:focus-visible { outline: 2px solid var(--accent-ink); border-radius: 8px; }
+.note-site.busy .stars { opacity: .55; pointer-events: none; }
+.note-sum { font-weight: 700; color: var(--ink); min-height: 1.4em; margin: 4px 0; }
+.note-state { min-height: 1.4em; color: var(--ink-2); margin: 4px 0; }
+.note-state.ok { color: var(--ok); }
+.note-state.err { color: var(--root); }
+.note-privacy { color: var(--ink-3); font-size: 13px; margin-top: 12px; }

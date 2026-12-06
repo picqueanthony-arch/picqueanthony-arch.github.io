@@ -181,3 +181,55 @@
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 })();
+
+/* Notes ⭐ (06/12/2026) : la moyenne se charge seulement quand le bloc arrive à l'écran ; un vote = un appel à la fonction
+   SQL « site_note_voter » du Supabase d'Anthony. Le navigateur ne garde que son numéro tiré au hasard et sa note (localStorage),
+   écrits seulement quand on vote : pas de cookie, rien à la simple visite. */
+(function () {
+  var box = document.getElementById("note");
+  if (!box || /DanteOSGuide/.test(navigator.userAgent)) return;
+  var d = box.dataset, btns = box.querySelectorAll(".stars button");
+  var sum = box.querySelector(".note-sum"), st = box.querySelector(".note-state");
+  var KC = "dante-note-client", KS = "dante-note-stars";
+  function mine() { try { return parseInt(localStorage.getItem(KS) || "0", 10) || 0; } catch (e) { return 0; } }
+  function paint(n) { btns.forEach(function (b) { b.classList.toggle("on", +b.dataset.s <= n); }); }
+  function call(fn, body) {
+    return fetch(d.api + "/" + fn, { method: "POST", headers: { "apikey": d.key, "content-type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function showSum() {
+    call("site_note_resume").then(function (j) {
+      var n = j.count || 0;
+      if (n === 0) sum.textContent = d.none;
+      else if (n < 5) sum.textContent = d.few;
+      else sum.textContent = d.sum.replace("{avg}", String(j.avg).replace(".", d.lang === "fr" ? "," : ".")).replace("{n}", n);
+    }).catch(function () { sum.textContent = ""; });
+  }
+  function showMine() { var m = mine(); paint(m); st.textContent = m ? d.mine.replace("{s}", m) : ""; st.className = "note-state"; }
+  showMine();
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); showSum(); } });
+    io.observe(box);
+  } else showSum();
+  btns.forEach(function (b) {
+    b.addEventListener("mouseenter", function () { paint(+b.dataset.s); });
+    b.addEventListener("focus", function () { paint(+b.dataset.s); });
+    b.addEventListener("click", function () {
+      var s = +b.dataset.s, c;
+      try {
+        c = localStorage.getItem(KC);
+        if (!c) { c = (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (x) { return (x ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> x / 4).toString(16); })); localStorage.setItem(KC, c); }
+      } catch (e) { c = crypto.randomUUID(); }
+      box.classList.add("busy");
+      call("site_note_voter", { p_client: c, p_stars: s, p_lang: d.lang }).then(function (j) {
+        if (j.ok) {
+          try { localStorage.setItem(KS, String(s)); } catch (e) {}
+          paint(s); st.textContent = (j.changed ? d.changed : d.ok) + " " + d.mine.replace("{s}", s).split(".")[0] + "."; st.className = "note-state ok";
+          showSum();
+        } else { showMine(); st.textContent = j.error === "rate" ? d.rate : d.err; st.className = "note-state err"; }
+      }).catch(function () { showMine(); st.textContent = d.err; st.className = "note-state err"; })
+        .then(function () { box.classList.remove("busy"); });
+    });
+  });
+  box.querySelector(".stars").addEventListener("mouseleave", function () { paint(mine()); });
+})();
