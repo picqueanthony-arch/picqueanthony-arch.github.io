@@ -481,3 +481,7 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 /* Outils pour PC : deux cartes côte à côte */
 .comp.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .comp.two { grid-template-columns: 1fr; } }
+
+/* Recrutement : la phrase d'Anthony mise en avant */
+.cri { margin: 26px 0 0; padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 12px; font-size: 21px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+.cri span { display: block; margin-top: 10px; font-size: 14px; font-weight: 400; color: var(--ink-3); }
