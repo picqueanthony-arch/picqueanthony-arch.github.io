@@ -1,0 +1,7 @@
+{
+"centimes": 599,
+"avant_centimes": null,
+"fin": null,
+"titre": {"fr": "", "en": "", "es": ""},
+"_aide": "Prix de Dante Pro, lu par le site ET par l'appli (danteos.fr/prix.json). Normal : centimes = prix (599 = 5,99 €), avant_centimes = null, fin = null. Soldes : centimes = prix soldé, avant_centimes = prix normal (barré), fin = dernier jour (\"2026-12-31\"), titre = nom des soldes (\"Soldes de Noël\", 40 lettres max). Après « fin », l'appli repasse seule au prix normal. Limites : 0,99 € à 49,99 €."
+}
