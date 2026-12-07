@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr" data-root="">
+<head>
+<meta charset="utf-8">
+<script src="static/app.js?v=d8b21f57"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils pour PC — Dante OS</title>
+<meta name="description" content="Le kit de secours Seconde Vie relève ton téléphone depuis un PC, le lecteur ouvre tes sauvegardes sans lui.">
+<meta name="theme-color" content="#07080c">
+<link rel="canonical" href="https://danteos.fr/outils.html">
+<link rel="alternate" hreflang="fr" href="https://danteos.fr/outils.html">
+<link rel="alternate" hreflang="en" href="https://danteos.fr/en/outils.html">
+<link rel="alternate" hreflang="x-default" href="https://danteos.fr/outils.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dante OS">
+<meta property="og:title" content="Outils pour PC — Dante OS">
+<meta property="og:description" content="Le kit de secours Seconde Vie relève ton téléphone depuis un PC, le lecteur ouvre tes sauvegardes sans lui.">
+<meta property="og:url" content="https://danteos.fr/outils.html">
+<meta property="og:image" content="https://danteos.fr/static/img/og-fr.jpg?v=60">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="static/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="static/img/favicon-192.png">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+<link rel="manifest" href="static/manifest.webmanifest">
+<link rel="stylesheet" href="static/style.css?v=d8b21f57">
+
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="static/img/logo-64.webp" alt="" width="30" height="30">Dante OS</a>
+<button class="menu-btn" aria-expanded="false">Menu</button>
+<nav class="nav"><a href="encyclopedie/">Encyclopédie</a><a href="telecharger.html" data-web>Télécharger</a><a href="pro.html">Dante Pro</a><a href="transparence.html">Transparence</a><a href="galerie.html">Galerie</a><a href="univers.html">Univers</a><a href="nouveautes.html">Nouveautés</a><a href="recrutement.html">Recrutement</a><a href="contact.html">Contact</a><a class="lang" href="en/outils.html">EN</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+<span class="tag"><b>Dante</b> / Outils</span>
+<h1 style="margin-top:14px">Les outils pour ton PC</h1>
+<p class="intro" style="color:var(--ink-2);max-width:42em">Ton univers ne s'arrête pas au téléphone. Ces deux outils tournent sur ton ordinateur (Windows, macOS ou Linux) avec tes sauvegardes Seconde Vie : l'un relève ton téléphone quand il ne démarre plus, l'autre ouvre tes sauvegardes sans lui. Gratuits, comme Seconde Vie.</p>
+<div class="comp two">
+ <div class="panel">
+  <h3>Le kit de secours</h3>
+  <p>Ton téléphone reste bloqué sur le logo ? Le kit le relève depuis ton PC, avec les partitions de démarrage du dernier jour où tout allait bien.</p>
+  <a class="btn main" href="static/outils/dante-kit-de-secours.zip?v=17ee16f7" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>dante-kit-de-secours.zip</a>
+  <p class="comp-meta">17 Ko · Windows, macOS, Linux · <a href="#kit">Comment ça marche</a></p>
+ </div>
+ <div class="panel">
+  <h3>Le lecteur Seconde Vie</h3>
+  <p>Ouvre sur ton PC, sans le téléphone, les données d'une appli sauvegardée ou l'archive de ton univers Dante. Tes sauvegardes ne sont pas prisonnières de Dante.</p>
+  <a class="btn main" href="static/outils/seconde-vie-lire.py?v=02ff2629" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>seconde-vie-lire.py</a>
+  <p class="comp-meta">10 Ko · Python 3 · <a href="#lecteur">Comment s'en servir</a></p>
+ </div>
+</div>
+
+<div class="narrow">
+<h2 id="kit">Le kit de secours</h2>
+<p>Une mise à jour ratée, une mauvaise image de démarrage, un module Magisk qui fait boucler le téléphone : il ne dépasse plus le logo. Le kit remet les partitions de démarrage d'un instant Seconde Vie (boot, init_boot, vendor_boot, dtbo, recovery, vbmeta). Tes photos, tes applis et leurs données ne sont pas touchées.</p>
+
+<h3>Tu l’as sûrement déjà</h3>
+<p>Dante le dépose à côté de tes instants à chaque sauvegarde Seconde Vie : <code>Sauvegarde-Dante / ton téléphone / Seconde-Vie / kit-de-secours</code>. Télécharge-le ici seulement si tu ne le trouves plus, et dézippe-le dans ton dossier <code>Seconde-Vie</code>, à côté de <code>instants</code> et <code>partitions</code> : c'est là que le kit va les chercher.</p>
+
+<h3>Ce qu’il te faut</h3>
+<ul>
+ <li>Une sauvegarde Seconde Vie faite quand le téléphone allait bien (Dante ▸ Sauvegarde ▸ Seconde Vie, téléphone rooté).</li>
+ <li>Un PC avec ton dossier de sauvegarde (sur le PC ou sur ta clé USB), et un câble USB.</li>
+ <li>adb et fastboot, les outils officiels d'Android (« platform-tools ») : <a href="https://developer.android.com/tools/releases/platform-tools">à télécharger ici</a>. Sous Debian / Ubuntu : <code>sudo apt install adb fastboot</code>. Sinon, dézippe-les dans Téléchargements, sur le Bureau ou à côté du kit : il les retrouve tout seul.</li>
+ <li>Sous Windows, le pilote du mode fastboot : Windows ne l'a souvent pas, <a href="#pilote">voir plus bas</a> comment l'installer.</li>
+ <li>Un bootloader déverrouillé : c'est déjà le cas si ton téléphone est rooté.</li>
+</ul>
+
+<h3>Relever le téléphone, pas à pas</h3>
+<ol>
+ <li>Mets le téléphone en mode fastboot : éteint, garde <b>Volume bas + Allumage</b> enfoncés jusqu'à l'écran « Fastboot ». Branche-le au PC.</li>
+ <li>Lance le kit. Windows : double-clic sur <code>relever-le-telephone.bat</code> (si le kit attend le téléphone sans le voir, c'est <a href="#pilote">le pilote</a>). macOS et Linux : dans un terminal, <code>bash relever-le-telephone.sh</code>.</li>
+ <li>Dis-lui ce qui arrive : <b>1</b>, il boucle depuis un module Magisk ; <b>2</b>, il ne démarre plus du tout.</li>
+ <li>Choisis l'instant : le dernier où le téléphone démarrait bien (souvent le premier de la liste).</li>
+ <li>Le kit vérifie tout, puis te montre ce qu'il va écrire. Tape <b>OUI</b> : il écrit les partitions, les vbmeta en dernier, et le téléphone redémarre.</li>
+ <li>Le téléphone est relevé. Si une appli a souffert, Dante la remet comme avant : Sauvegarde ▸ Restaurer.</li>
+</ol>
+
+<h3>Il vérifie tout avant d’écrire</h3>
+<p>Au moindre doute, le kit s'arrête sans rien écrire :</p>
+<ul>
+ <li>chaque image est entière, avec exactement l'empreinte SHA-256 notée dans l'instant ;</li>
+ <li>c'est bien le téléphone de l'instant, et son bootloader est déverrouillé ;</li>
+ <li>il démarre sur le même emplacement (A ou B) que l'instant. Sinon, Android a été mis à jour depuis, et il faut un instant plus récent ;</li>
+ <li>chaque partition existe et a la taille exacte de son image.</li>
+</ul>
+<p>Ensuite seulement, il te montre la liste de ce qu'il va écrire, et il n'écrit rien tant que tu n'as pas tapé OUI.</p>
+
+<h3>L’essai à blanc</h3>
+<p>Pour être tranquille, fais-le une fois, un jour où tout va bien : sous Windows, double-clic sur <code>essai-a-blanc.bat</code> ; sous macOS et Linux, <code>bash relever-le-telephone.sh --essai</code>. Il fait toutes ses vérifications sur ton vrai téléphone, n'écrit rien, et le téléphone redémarre normalement. Le jour de la panne, tu sauras que ton PC est prêt. Essayé sur un OnePlus 13 sous Android 16, depuis Linux et depuis Windows 11 : les 8 partitions vérifiées, rien d'écrit, le téléphone redémarré en moins d'une minute.</p>
+
+<h3 id="pilote">Windows : le pilote du mode fastboot</h3>
+<p>Windows n'a souvent pas de pilote pour un téléphone en mode fastboot : le kit attend sans le voir, et le Gestionnaire de périphériques le montre comme « Android », avec un triangle jaune. « Rechercher automatiquement » ne trouve souvent rien, même avec le pilote de Google : il faut le choisir à la main. Le kit te le rappelle s'il ne voit rien au bout de 20 secondes.</p>
+<ol>
+ <li>Télécharge le <a href="https://developer.android.com/studio/run/win-usb">Google USB Driver</a> et dézippe-le.</li>
+ <li>Ouvre le Gestionnaire de périphériques : clic droit sur le bouton Démarrer.</li>
+ <li>Clic droit sur « Android » ▸ Mettre à jour le pilote ▸ Parcourir mon poste de travail ▸ Choisir parmi une liste de pilotes ▸ Afficher tous les périphériques ▸ Suivant ▸ Disque fourni.</li>
+ <li>Parcourir ▸ <code>android_winusb.inf</code> (dans le dossier <code>usb_driver</code>) ▸ « Android Bootloader Interface » ▸ Suivant ▸ Oui. Le kit continue tout seul.</li>
+</ol>
+
+<h3>Il boucle à cause d’un module Magisk ?</h3>
+<p>Essaie d'abord sans PC : rallume le téléphone et garde <b>Volume bas</b> enfoncé dès le logo. Sur la plupart des téléphones, Android démarre alors en mode sans échec, et Magisk coupe tous ses modules (rien n'est effacé). Dans Magisk, retire le module fautif, rallume les autres et redémarre. Si ça ne suffit pas, le choix 1 du kit retire tous les modules depuis ton PC, à condition que le débogage USB ait été autorisé pour ce PC avant la panne.</p>
+
+<h3>Ce qu’il ne fait pas</h3>
+<ul>
+ <li>Il ne remet pas Android lui-même (system, vendor…), seulement ce qui fait démarrer le téléphone.</li>
+ <li>Il ne touche pas à tes données. Pour remettre une appli avec ses données, c'est Dante : Sauvegarde ▸ Restaurer.</li>
+ <li>Après une mise à jour d'Android, les anciens instants ne conviennent plus (le kit les refuse) : lance une sauvegarde Seconde Vie juste après chaque mise à jour.</li>
+ <li>Il ne marche pas sur les Samsung : ils n'ont pas de mode fastboot.</li>
+</ul>
+
+<h2 id="lecteur">Le lecteur Seconde Vie</h2>
+<p>Ce petit programme ouvre sur ton PC, sans le téléphone, les données d'une appli dans un instant Seconde Vie (un fichier <code>.dsv</code>), ou l'archive de ton univers Dante (<code>.danteb</code>). Il te demande ton mot de passe de l'univers, et tout se passe sur ton PC : rien ne part sur Internet.</p>
+<h3>Ce qu’il te faut</h3>
+<ul>
+ <li>Python 3 : déjà là sous Linux et macOS ; sous Windows, sur <a href="https://www.python.org/downloads/">python.org</a>.</li>
+ <li>Le paquet cryptography : <code>pip install cryptography</code> (Debian / Ubuntu : <code>sudo apt install python3-cryptography</code>).</li>
+</ul>
+<h3>S’en servir</h3>
+<p>Depuis ton dossier de sauvegarde (<code>Sauvegarde-Dante / ton téléphone</code>) :</p>
+<pre><code># voir ce qu’il y a dedans
+python3 seconde-vie-lire.py Seconde-Vie/donnees/com.exemple/0123abcd.dsv
+
+# l’écrire en clair : un .tar pour une appli
+python3 seconde-vie-lire.py Seconde-Vie/donnees/com.exemple/0123abcd.dsv appli.tar
+
+# ton univers Dante : un .zip
+python3 seconde-vie-lire.py Univers-Dante/dante-univers-20261206-1315.danteb univers.zip</code></pre>
+<p style="color:var(--ink-2)">Sous Windows : <code>py</code> au lieu de <code>python3</code>. Il n'écrase jamais rien : si le fichier de sortie existe déjà, il s'arrête.</p>
+<p>Le format est ouvert et décrit en tête du fichier : AES-256-GCM par morceaux, avec une clé tirée de ton mot de passe (PBKDF2, 200 000 tours). Sans ton mot de passe, personne ne lit tes sauvegardes, pas même nous.</p>
+
+<h2>Vérifier les fichiers</h2>
+<p>Ce sont des scripts lisibles : ouvre-les avant de les lancer si tu veux. Leur empreinte SHA-256 :</p>
+<dl class="kv">
+ <dt>dante-kit-de-secours.zip</dt><dd><code>17ee16f727973d93647a048cbbb4c312983ccaeed200d30c14bf22c5a8368569</code></dd>
+ <dt>seconde-vie-lire.py</dt><dd><code>02ff26293b47fe188152a5f3a1440e520cf6d4a94de3dc6b6396348d96481cfe</code></dd>
+</dl>
+<pre><code>sha256sum dante-kit-de-secours.zip seconde-vie-lire.py</code></pre>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p style="max-width:40em;margin:0">Dante OS est imaginé et construit par Anthony, en France. Pas de publicité, pas de statistiques, pas de compte. Ce site non plus : aucun cookie, aucun traqueur.</p>
+<p class="foot-contact" style="margin:8px 0 0">Contact : <a href="contact.html">le formulaire</a> · <a href="mailto:dante@danteos.fr">dante@danteos.fr</a></p>
+<nav><a href="outils.html">Outils pour PC</a><a href="https://discord.gg/XcstyCwGuP">Discord</a><a href="https://www.reddit.com/r/Dantes_OS/">Reddit</a><a href="https://github.com/picqueanthony-arch/Dante-OS-Full">GitHub</a><a href="https://apkpure.com/p/com.dante">APKPure</a><a href="https://danteos.fr/dante-os-confidentialite/full.html">Confidentialité</a></nav>
+</div></footer>
+<script src="static/site.js?v=d8b21f57" defer></script>
+</body>
+</html>

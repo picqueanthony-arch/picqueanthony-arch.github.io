@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<script src="../static/app.js?v=d8b21f57"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC tools — Dante OS</title>
+<meta name="description" content="The Seconde Vie rescue kit brings your phone back from a PC, the reader opens your backups without it.">
+<meta name="theme-color" content="#07080c">
+<link rel="canonical" href="https://danteos.fr/en/outils.html">
+<link rel="alternate" hreflang="fr" href="https://danteos.fr/outils.html">
+<link rel="alternate" hreflang="en" href="https://danteos.fr/en/outils.html">
+<link rel="alternate" hreflang="x-default" href="https://danteos.fr/outils.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dante OS">
+<meta property="og:title" content="PC tools — Dante OS">
+<meta property="og:description" content="The Seconde Vie rescue kit brings your phone back from a PC, the reader opens your backups without it.">
+<meta property="og:url" content="https://danteos.fr/en/outils.html">
+<meta property="og:image" content="https://danteos.fr/static/img/og-en.jpg?v=60">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../static/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/img/favicon-192.png">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png">
+<link rel="manifest" href="../static/manifest.webmanifest">
+<link rel="stylesheet" href="../static/style.css?v=d8b21f57">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="../static/img/logo-64.webp" alt="" width="30" height="30">Dante OS</a>
+<button class="menu-btn" aria-expanded="false">Menu</button>
+<nav class="nav"><a href="encyclopedie/">Encyclopedia</a><a href="telecharger.html" data-web>Download</a><a href="pro.html">Dante Pro</a><a href="transparence.html">Transparency</a><a href="galerie.html">Gallery</a><a href="univers.html">Universe</a><a href="nouveautes.html">What&#x27;s new</a><a href="recrutement.html">Join us</a><a href="contact.html">Contact</a><a class="lang" href="../outils.html">FR</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap page">
+<span class="tag"><b>Dante</b> / Tools</span>
+<h1 style="margin-top:14px">Tools for your PC</h1>
+<p class="intro" style="color:var(--ink-2);max-width:42em">Your universe doesn't stop at the phone. These two tools run on your computer (Windows, macOS or Linux) with your Seconde Vie backups: one brings your phone back when it no longer starts, the other opens your backups without it. Free, like Seconde Vie.</p>
+<div class="comp two">
+ <div class="panel">
+  <h3>The rescue kit</h3>
+  <p>Your phone is stuck on the logo? The kit brings it back from your PC, with the boot partitions from the last day everything was fine.</p>
+  <a class="btn main" href="../static/outils/dante-kit-de-secours.zip?v=17ee16f7" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>dante-kit-de-secours.zip</a>
+  <p class="comp-meta">17 KB · Windows, macOS, Linux · <a href="#kit">How it works</a></p>
+ </div>
+ <div class="panel">
+  <h3>The Seconde Vie reader</h3>
+  <p>Opens on your PC, without the phone, a saved app's data or your Dante universe archive. Your backups aren't locked inside Dante.</p>
+  <a class="btn main" href="../static/outils/seconde-vie-lire.py?v=02ff2629" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>seconde-vie-lire.py</a>
+  <p class="comp-meta">10 KB · Python 3 · <a href="#lecteur">How to use it</a></p>
+ </div>
+</div>
+
+<div class="narrow">
+<h2 id="kit">The rescue kit</h2>
+<p>A failed update, a bad boot image, a Magisk module that makes the phone loop: it won't get past the logo anymore. The kit puts back a Seconde Vie snapshot's boot partitions (boot, init_boot, vendor_boot, dtbo, recovery, vbmeta). Your photos, apps and their data are not touched.</p>
+
+<h3>You probably have it already</h3>
+<p>Dante puts it next to your snapshots with every Seconde Vie backup: <code>Sauvegarde-Dante / your phone / Seconde-Vie / kit-de-secours</code>. Download it here only if you can't find it anymore, and unzip it into your <code>Seconde-Vie</code> folder, next to <code>instants</code> and <code>partitions</code>: that's where the kit looks for them.</p>
+
+<h3>What you need</h3>
+<ul>
+ <li>A Seconde Vie backup made while the phone was fine (Dante ▸ Backup ▸ Seconde Vie, rooted phone).</li>
+ <li>A PC with your backup folder (on the PC or on your USB stick), and a USB cable.</li>
+ <li>adb and fastboot, Android's official tools ("platform-tools"): <a href="https://developer.android.com/tools/releases/platform-tools">download them here</a>. On Debian / Ubuntu: <code>sudo apt install adb fastboot</code>. Otherwise unzip them in Downloads, on the Desktop or next to the kit: it finds them by itself.</li>
+ <li>On Windows, the fastboot-mode driver: Windows often lacks it, <a href="#pilote">see below</a> how to install it.</li>
+ <li>An unlocked bootloader: already the case if your phone is rooted.</li>
+</ul>
+
+<h3>Bringing the phone back, step by step</h3>
+<ol>
+ <li>Put the phone in fastboot mode: with it off, hold <b>Volume down + Power</b> until the "Fastboot" screen. Plug it into the PC.</li>
+ <li>Start the kit. Windows: double-click <code>relever-le-telephone.bat</code> (if the kit waits without seeing the phone, it's <a href="#pilote">the driver</a>). macOS and Linux: in a terminal, <code>bash relever-le-telephone.sh</code>.</li>
+ <li>Tell it what's happening: <b>1</b>, it loops since a Magisk module; <b>2</b>, it doesn't start at all.</li>
+ <li>Pick the snapshot: the last one where the phone started fine (often the first in the list).</li>
+ <li>The kit checks everything, then shows you what it will write. Type <b>YES</b>: it writes the partitions, vbmeta last, and the phone restarts.</li>
+ <li>The phone is back. If an app suffered, Dante puts it back the way it was: Backup ▸ Restore.</li>
+</ol>
+
+<h3>It checks everything before writing</h3>
+<p>At the slightest doubt, the kit stops without writing anything:</p>
+<ul>
+ <li>every image is whole, with exactly the SHA-256 fingerprint recorded in the snapshot;</li>
+ <li>it's really the snapshot's phone, and its bootloader is unlocked;</li>
+ <li>it starts on the same slot (A or B) as the snapshot. Otherwise Android was updated since, and you need a newer snapshot;</li>
+ <li>every partition exists and has its image's exact size.</li>
+</ul>
+<p>Only then does it show you the list of what it will write, and it writes nothing until you type YES.</p>
+
+<h3>The dry run</h3>
+<p>For peace of mind, do it once, on a day when everything is fine: on Windows, double-click <code>essai-a-blanc.bat</code>; on macOS and Linux, <code>bash relever-le-telephone.sh --essai</code>. It runs every check on your real phone, writes nothing, and the phone restarts normally. On the day of the problem, you'll know your PC is ready. Tried on a OnePlus 13 on Android 16, from Linux and from Windows 11: all 8 partitions checked, nothing written, the phone back in under a minute.</p>
+
+<h3 id="pilote">Windows: the fastboot-mode driver</h3>
+<p>Windows often has no driver for a phone in fastboot mode: the kit waits without seeing it, and Device Manager shows it as "Android", with a yellow triangle. "Search automatically" often finds nothing, even with Google's driver: you have to pick it by hand. The kit reminds you if it sees nothing after 20 seconds.</p>
+<ol>
+ <li>Download the <a href="https://developer.android.com/studio/run/win-usb">Google USB Driver</a> and unzip it.</li>
+ <li>Open Device Manager: right-click the Start button.</li>
+ <li>Right-click "Android" ▸ Update driver ▸ Browse my computer ▸ Let me pick from a list ▸ Show all devices ▸ Next ▸ Have Disk.</li>
+ <li>Browse ▸ <code>android_winusb.inf</code> (in the <code>usb_driver</code> folder) ▸ "Android Bootloader Interface" ▸ Next ▸ Yes. The kit carries on by itself.</li>
+</ol>
+
+<h3>Looping because of a Magisk module?</h3>
+<p>First try without a PC: turn the phone back on and hold <b>Volume down</b> from the logo. On most phones, Android then starts in safe mode, and Magisk turns off all its modules (nothing is erased). In Magisk, remove the faulty module, turn the others back on and restart. If that's not enough, the kit's choice 1 removes all modules from your PC, as long as USB debugging was allowed for that PC before the problem.</p>
+
+<h3>What it doesn’t do</h3>
+<ul>
+ <li>It doesn't put Android itself back (system, vendor…), only what makes the phone start.</li>
+ <li>It doesn't touch your data. To bring an app back with its data, that's Dante: Backup ▸ Restore.</li>
+ <li>After an Android update, older snapshots no longer fit (the kit refuses them): run a Seconde Vie backup right after every update.</li>
+ <li>It doesn't work on Samsung phones: they have no fastboot mode.</li>
+</ul>
+
+<h2 id="lecteur">The Seconde Vie reader</h2>
+<p>This small program opens on your PC, without the phone, an app's data from a Seconde Vie snapshot (a <code>.dsv</code> file), or your Dante universe archive (<code>.danteb</code>). It asks for your universe password, and everything happens on your PC: nothing goes to the Internet.</p>
+<h3>What you need</h3>
+<ul>
+ <li>Python 3: already there on Linux and macOS; on Windows, from <a href="https://www.python.org/downloads/">python.org</a>.</li>
+ <li>The cryptography package: <code>pip install cryptography</code> (Debian / Ubuntu: <code>sudo apt install python3-cryptography</code>).</li>
+</ul>
+<h3>Using it</h3>
+<p>From your backup folder (<code>Sauvegarde-Dante / your phone</code>):</p>
+<pre><code># see what’s inside
+python3 seconde-vie-lire.py Seconde-Vie/donnees/com.exemple/0123abcd.dsv
+
+# write it in the clear: a .tar for an app
+python3 seconde-vie-lire.py Seconde-Vie/donnees/com.exemple/0123abcd.dsv appli.tar
+
+# your Dante universe: a .zip
+python3 seconde-vie-lire.py Univers-Dante/dante-univers-20261206-1315.danteb univers.zip</code></pre>
+<p style="color:var(--ink-2)">On Windows: <code>py</code> instead of <code>python3</code>. It never overwrites anything: if the output file already exists, it stops.</p>
+<p>The format is open and described at the top of the file: AES-256-GCM in chunks, with a key derived from your password (PBKDF2, 200,000 rounds). Without your password, nobody can read your backups, not even us.</p>
+
+<h2>Check the files</h2>
+<p>They are readable scripts: open them before running them if you like. Their SHA-256 fingerprint:</p>
+<dl class="kv">
+ <dt>dante-kit-de-secours.zip</dt><dd><code>17ee16f727973d93647a048cbbb4c312983ccaeed200d30c14bf22c5a8368569</code></dd>
+ <dt>seconde-vie-lire.py</dt><dd><code>02ff26293b47fe188152a5f3a1440e520cf6d4a94de3dc6b6396348d96481cfe</code></dd>
+</dl>
+<pre><code>sha256sum dante-kit-de-secours.zip seconde-vie-lire.py</code></pre>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p style="max-width:40em;margin:0">Dante OS is imagined and built by Anthony, in France. No ads, no analytics, no account. Same for this site: no cookies, no trackers.</p>
+<p class="foot-contact" style="margin:8px 0 0">Contact: <a href="contact.html">the form</a> · <a href="mailto:dante@danteos.fr">dante@danteos.fr</a></p>
+<nav><a href="outils.html">PC tools</a><a href="https://discord.gg/XcstyCwGuP">Discord</a><a href="https://www.reddit.com/r/Dantes_OS/">Reddit</a><a href="https://github.com/picqueanthony-arch/Dante-OS-Full">GitHub</a><a href="https://apkpure.com/p/com.dante">APKPure</a><a href="https://danteos.fr/dante-os-confidentialite/full.html">Privacy</a></nav>
+</div></footer>
+<script src="../static/site.js?v=d8b21f57" defer></script>
+</body>
+</html>
