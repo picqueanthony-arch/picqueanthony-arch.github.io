@@ -472,3 +472,7 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
   .avap figcaption { font-size: 13px; }
   .avap figcaption b { font-size: 15px; }
 }
+
+/* Outils pour PC : deux cartes côte à côte */
+.comp.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .comp.two { grid-template-columns: 1fr; } }
