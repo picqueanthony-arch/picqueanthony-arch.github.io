@@ -36,7 +36,6 @@ sans compte. Dante Pro : 9,99 €, une seule fois.
 ## Contact and profiles
 
 - Email: dante@danteos.fr
-- Reddit: https://www.reddit.com/r/Dantes_OS/
 - GitHub (releases): https://github.com/picqueanthony-arch/Dante-OS-Full
 - APKPure: https://apkpure.com/p/com.dante
 - Discord: https://discord.gg/XcstyCwGuP
