@@ -7,13 +7,31 @@
   var hp = document.querySelector(".hero-phone");
   // Le jeu est à la racine du site (canon/), à côté de static/ : chemin pris depuis ce script, valable en /en/ aussi.
   var canonUrl = document.currentScript ? new URL("../canon/", document.currentScript.src).href : "/canon/";
+  // Le jeu apparaît lentement (09/12/2026) : le téléphone grossit et s'illumine, l'écran plonge dans le noir, puis le jeu
+  // sort du noir de son côté (canon/index.html).
+  var launching = false;
+  function launchCanon() {
+    if (launching) return;
+    launching = true;
+    var slow = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ms = slow ? 1600 : 300;
+    hp.style.transition = "transform " + ms + "ms ease-in, filter " + ms + "ms ease-in";
+    var base = getComputedStyle(hp).transform;
+    hp.style.transform = (base && base !== "none" ? base + " " : "") + "scale(1.25)";
+    hp.style.filter = "brightness(1.8) drop-shadow(0 0 40px #b69cff)";
+    var veil = document.createElement("div");
+    veil.style.cssText = "position:fixed;inset:0;background:#07060C;opacity:0;z-index:2147483647;pointer-events:none;transition:opacity " + ms + "ms ease-in";
+    document.body.appendChild(veil);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { veil.style.opacity = "1"; }); });
+    setTimeout(function () { window.location.href = canonUrl; }, ms + 100);
+  }
   if (hp) {
     var taps = [];
     hp.addEventListener("click", function () {
       var now = Date.now();
       taps = taps.filter(function (t) { return now - t < 2500; });
       taps.push(now);
-      if (taps.length >= 5) { taps = []; window.location.href = canonUrl; }
+      if (taps.length >= 5) { taps = []; launchCanon(); }
     });
   }
 

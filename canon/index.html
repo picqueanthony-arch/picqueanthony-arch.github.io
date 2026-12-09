@@ -7,6 +7,12 @@
 <title>Dante Canon</title>
 <meta name="robots" content="noindex">
 <style>
+  /* Arrivée par l'œuf de Pâques du site : le jeu sort lentement du noir. */
+  body::after { content: ""; position: fixed; inset: 0; background: #07060C; z-index: 2147483647; pointer-events: none; animation: dcReveal 1.8s ease-out forwards; }
+  @keyframes dcReveal { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { body::after { animation-duration: .3s; } }
+</style>
+<style>
   @font-face { font-family: "Dante Grotesk"; src: url(fonts/space-grotesk-medium.woff2) format("woff2"); font-weight: 100 599; font-display: swap; }
   @font-face { font-family: "Dante Grotesk"; src: url(fonts/space-grotesk-bold.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
   :root { --bg: #07060C; --card: rgba(16,14,26,.92); --line: rgba(167,139,250,.35); --violet: #A78BFA; --lime: #C4E15C;
