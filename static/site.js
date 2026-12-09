@@ -3,6 +3,20 @@
   "use strict";
   var root = document.documentElement.getAttribute("data-root") || "";
 
+  // Œuf de Pâques (Anthony, 09/12/2026) : 5 appuis rapides sur le téléphone de l'accueil lancent Dante Canon.
+  var hp = document.querySelector(".hero-phone");
+  // Le jeu est à la racine du site (canon/), à côté de static/ : chemin pris depuis ce script, valable en /en/ aussi.
+  var canonUrl = document.currentScript ? new URL("../canon/", document.currentScript.src).href : "/canon/";
+  if (hp) {
+    var taps = [];
+    hp.addEventListener("click", function () {
+      var now = Date.now();
+      taps = taps.filter(function (t) { return now - t < 2500; });
+      taps.push(now);
+      if (taps.length >= 5) { taps = []; window.location.href = canonUrl; }
+    });
+  }
+
   // Dans le Guide de l'appli Dante OS (hors ligne) : pas de barre « Télécharger », et chaque fiche de module a un bouton
   // qui ouvre ce module dans Dante (lien dante://open/…, compris seulement par l'appli).
   if (/DanteOSGuide/.test(navigator.userAgent)) {

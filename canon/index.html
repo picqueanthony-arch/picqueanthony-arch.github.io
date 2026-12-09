@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07060C">
+<title>Dante Canon</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Dante Grotesk"; src: url(fonts/space-grotesk-medium.woff2) format("woff2"); font-weight: 100 599; font-display: swap; }
+  @font-face { font-family: "Dante Grotesk"; src: url(fonts/space-grotesk-bold.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+  :root { --bg: #07060C; --card: rgba(16,14,26,.92); --line: rgba(167,139,250,.35); --violet: #A78BFA; --lime: #C4E15C;
+    --text: #ECE9F5; --muted: #9A94B5; --red: #FF6B6B; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+    font-family: "Dante Grotesk", system-ui, Roboto, sans-serif; touch-action: none; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .layer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+  .layer.on { display: flex; }
+  .veil { background: radial-gradient(ellipse at 50% 40%, rgba(40,28,80,.55), rgba(7,6,12,.92)); }
+  h1 { font-size: clamp(38px, 9vw, 78px); margin: 0; letter-spacing: -1.5px; font-weight: 700; line-height: .95; text-align: center;
+    background: linear-gradient(100deg, #fff 10%, var(--violet) 55%, var(--lime)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(167,139,250,.45)); }
+  .kick { color: var(--violet); letter-spacing: .3em; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-align: center; }
+  .sub { color: var(--muted); margin: 12px 0 22px; text-align: center; max-width: 520px; font-size: 15px; line-height: 1.4; }
+  .btns { display: flex; flex-direction: column; gap: 10px; width: min(320px, 86vw); }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 16px; padding: 14px 18px;
+    font: 600 16px/1 inherit; font-family: inherit; text-align: center; cursor: pointer; }
+  .btn:active { transform: scale(.97); }
+  .btn.main { background: linear-gradient(100deg, #6D5BD0, var(--violet)); border: 0; color: #fff; }
+  .btn.go { background: linear-gradient(100deg, #9BC53D, var(--lime)); color: #10160A; border: 0; font-size: 18px; }
+  .rules { max-width: 560px; color: var(--text); font-size: 15px; line-height: 1.5; background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 18px 20px; margin-bottom: 16px; }
+  .rules b { color: var(--lime); }
+  /* Construction */
+  #build { pointer-events: none; justify-content: space-between; }
+  #build > * { pointer-events: auto; }
+  .topbar { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: space-between; }
+  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .pill .gold { color: #F4C95D; }
+  .arrow { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.06); cursor: pointer; font-size: 16px; }
+  .shop { display: flex; gap: 8px; width: 100%; justify-content: center; flex-wrap: wrap; align-items: stretch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 5px 10px; min-width: 84px; text-align: center; cursor: pointer; }
+  .card .ic { font-size: 18px; line-height: 1.1; }
+  .card .nm { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .card .pr { font-size: 12px; color: #F4C95D; margin-top: 2px; }
+  .card.sel { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(196,225,92,.25); }
+  .card.off { opacity: .4; }
+  .hint { color: var(--muted); font-size: 12px; text-align: center; margin-top: 6px; }
+  /* Bataille */
+  #hud { pointer-events: none; justify-content: flex-start; }
+  #hud .row { display: flex; width: 100%; gap: 10px; align-items: center; justify-content: space-between; pointer-events: auto; }
+  .hp { flex: 1; max-width: 38%; }
+  .hp .nm { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .hp .bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+  .hp .bar i { display: block; height: 100%; width: 100%; transition: width .2s; }
+  .hp.l .bar i { background: linear-gradient(90deg, #6D5BD0, var(--violet)); }
+  .hp.r .bar i { background: linear-gradient(90deg, #E8A23A, #FF6B6B); margin-left: auto; }
+  .hp.r { text-align: right; }
+  .mid { display: flex; gap: 6px; align-items: center; }
+  .small { padding: 6px 10px; font-size: 13px; border-radius: 12px; }
+  #big { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
+    font-size: clamp(54px, 14vw, 130px); font-weight: 700; color: #fff; text-shadow: 0 0 30px rgba(167,139,250,.9); opacity: 0; }
+  #turn { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: none; }
+  #rotate { display: none; position: fixed; top: 10px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); z-index: 5; }
+  @media (orientation: portrait) { #rotate { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="rotate">↻ Tourne ton téléphone pour voir tout le champ de bataille</div>
+
+<!-- Menu -->
+<div class="layer veil on" id="menu">
+  <div class="kick">L'UNIVERS DANTE</div>
+  <h1>DANTE<br>CANON</h1>
+  <div class="sub">Construis ton château, arme-le de canons et de tourelles… puis <b style="color:var(--lime)">GO</b> : les deux camps tirent en même temps. Le premier cœur qui tombe a perdu.</div>
+  <div class="btns">
+    <div class="btn main" data-act="solo">Contre l'ordi</div>
+    <div class="btn" data-act="duo">À deux (même téléphone)</div>
+    <div class="btn" data-act="rules">Comment jouer</div>
+  </div>
+</div>
+
+<!-- Règles -->
+<div class="layer veil" id="rules">
+  <div class="rules">
+    <div class="kick" style="text-align:left">COMMENT JOUER</div>
+    <b>1. Construis.</b> Choisis ton château avec ◀ ▶. Touche un emplacement lumineux, puis une arme. Tu as <b>100 pièces</b>.<br>
+    <b>2. GO !</b> Les deux camps tirent tout seuls, en même temps. Les boulets cassent les blocs, les tours s'écroulent.<br>
+    <b>3. Gagne.</b> Fais tomber le <b>cœur</b> adverse (le cristal violet), ou casse-le. Au bout de 90 s, le château le plus entier gagne.<br><br>
+    🔵 <b>Canon</b> : boulet d'acier tendu, solide.<br>
+    🟠 <b>Mortier</b> : gros obus en cloche qui explose.<br>
+    🟢 <b>Tourelle</b> : rafale de 3 billes rapides.<br>
+    🛡️ <b>Bouclier</b> : arrête 5 tirs autour de lui.<br>
+    Touche une arme posée pour la reprendre.
+  </div>
+  <div class="btns"><div class="btn main" data-act="menu">Compris</div></div>
+</div>
+
+<!-- Passage du téléphone (à deux) -->
+<div class="layer veil" id="pass">
+  <div class="kick">À DEUX</div>
+  <h1 id="passTitle" style="font-size:clamp(30px,7vw,56px)">Joueur 2</h1>
+  <div class="sub" id="passSub">Passe le téléphone. Joueur 1, ne regarde pas !</div>
+  <div class="btns"><div class="btn main" data-act="passok">Je suis prêt</div></div>
+</div>
+
+<!-- Construction -->
+<div class="layer" id="build">
+  <div class="topbar">
+    <div class="pill" id="who">Toi</div>
+    <div class="pill"><span class="arrow" data-act="prevCastle">◀</span><span id="castleName">Donjon</span><span class="arrow" data-act="nextCastle">▶</span></div>
+    <div class="pill">💰 <span class="gold" id="gold">100</span></div>
+    <div class="btn go small" data-act="ready">Prêt !</div>
+  </div>
+  <div>
+    <div class="shop" id="shop"></div>
+    <div class="hint" id="hint">Touche un emplacement lumineux sur ton château, puis une arme.</div>
+  </div>
+</div>
+
+<!-- Bataille -->
+<div class="layer" id="hud">
+  <div class="row">
+    <div class="hp l"><div class="nm" id="nameL">Toi</div><div class="bar"><i id="hpL"></i></div></div>
+    <div class="mid">
+      <div class="pill small" id="timer">90</div>
+      <div class="btn small" data-act="speed" id="speedBtn">×1</div>
+      <div class="btn small" data-act="sound" id="soundBtn">🔊</div>
+    </div>
+    <div class="hp r"><div class="nm" id="nameR">Ordi</div><div class="bar"><i id="hpR"></i></div></div>
+  </div>
+</div>
+<div id="big"></div>
+
+<!-- Fin -->
+<div class="layer veil" id="end">
+  <div class="kick" id="endKick">FIN DE LA BATAILLE</div>
+  <h1 id="endTitle">VICTOIRE</h1>
+  <div class="sub" id="endSub"></div>
+  <div class="btns">
+    <div class="btn main" data-act="again">Revanche</div>
+    <div class="btn" data-act="menu">Menu</div>
+  </div>
+</div>
+
+<a href="../" id="dc-back" style="position:fixed;top:10px;left:10px;z-index:99;font:600 13px/1 'Dante Grotesk',system-ui,sans-serif;color:#cfc6ff;background:rgba(7,6,12,.7);border:1px solid rgba(207,198,255,.35);border-radius:999px;padding:7px 12px;text-decoration:none">← Dante OS</a>
+<script src="lib/planck.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
