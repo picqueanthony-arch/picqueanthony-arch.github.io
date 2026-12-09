@@ -61,11 +61,11 @@ p { margin: 0 0 1em; }
 .nav .lang { font: 600 12px var(--mono); letter-spacing: 0.08em; border: 1px solid var(--line-2); margin-left: 6px; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line-2); color: var(--ink); border-radius: 9px; padding: 7px 10px; font: inherit; font-size: 14px; }
 /* Entre deux tailles : les onglets se serrent un peu au lieu de passer sur deux lignes */
-@media (min-width: 981px) and (max-width: 1220px) {
+@media (min-width: 1081px) and (max-width: 1320px) {
   .nav { gap: 2px; }
   .nav a { padding: 8px 7px; font-size: 13.5px; }
 }
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 60px; flex-direction: column; align-items: stretch; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 8px 16px 14px; }
   .nav.open { display: flex; }
