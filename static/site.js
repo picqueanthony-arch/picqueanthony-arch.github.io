@@ -83,6 +83,28 @@
     if (!still) requestAnimationFrame(loop);
   }
 
+  // Une vidéo YouTube : une image de chez nous. YouTube n'est appelé que si le visiteur appuie (sans JavaScript, ou dans l'appli : le lien s'ouvre).
+  document.querySelectorAll("a[data-yt]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || document.documentElement.classList.contains("in-app")) return;
+      e.preventDefault();
+      var en = document.documentElement.lang === "en", f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1" + (en ? "&hl=en&cc_lang_pref=en&cc_load_policy=1" : "&hl=fr&enablejsapi=1");
+      f.title = b.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = "yt";
+      // Les sous-titres sont en anglais, et YouTube les montre à tout le monde : sur la page française, on lui demande de les ranger.
+      if (!en) {
+        var yt = "https://www.youtube-nocookie.com", dis = function (o) { if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify(o), yt); }, fait = 0;
+        f.addEventListener("load", function () { dis({ event: "listening", id: 1 }); });
+        window.addEventListener("message", function (m) {
+          if (m.origin !== yt || m.source !== f.contentWindow || fait > 2 || !/"playerState":1\b/.test(String(m.data))) return;
+          fait++; dis({ event: "command", func: "unloadModule", args: ["captions"] });
+        });
+      }
+      b.replaceWith(f); f.focus();
+    });
+  });
+
   // Les vidéos muettes jouent seulement quand elles sont à l'écran (la batterie et la carte graphique du visiteur aussi comptent).
   var autos = document.querySelectorAll("video[data-auto]");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
